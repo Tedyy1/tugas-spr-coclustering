@@ -2,34 +2,34 @@
   "mata_kuliah": "Sistem Pemberi Rekomendasi (SPR)",
   "judul_tugas": "Implementasi Model-Based Collaborative Filtering Menggunakan Probabilistic Soft Co-Clustering pada Dataset MovieLens",
   "institusi": "Institut Teknologi Telkom Purwokerto (Telkom University Purwokerto)",
-  "program_studi": "[Program Studi — misal: S1 Informatika / S1 Sains Data]",
+  "program_studi": "Program Studi — S1 Informatika ",
   "dosen_pengampu": "Yesy Diah Rosita",
   "email_dosen": "yesy.diah@ittelkom-pwt.ac.id",
-  "nama_kelompok": "[Kelompok X — Ganti dengan Nomor Kelompok Anda]",
-  "kelas": "[Kelas — misal: IF-XX-XX]",
+  "nama_kelompok": "Kelompok",
+  "kelas": "Kelas — IF-11-01",
   "tanggal_laporan": "2026",
   "anggota": [
     {
-      "nama": "[Nama Anggota 1 — Ketua Kelompok]",
-      "nim": "[NIM Anggota 1]",
+      "nama": "Tedy Permana Putra",
+      "nim": "103112430157",
       "peran": "Koordinator, Implementasi Model Co-Clustering & Evaluasi"
     },
     {
-      "nama": "[Nama Anggota 2]",
-      "nim": "[NIM Anggota 2]",
+      "nama": "Kevin Benedektus Purba",
+      "nim": "103112400171",
       "peran": "Eksplorasi Dataset, Pra-pemrosesan & Pengujian Cross-Validation"
     },
     {
-      "nama": "[Nama Anggota 3]",
-      "nim": "[NIM Anggota 3]",
+      "nama": "Bayu Wandana",
+      "nim": "103112430159",
       "peran": "Pengembangan User Interface Bergaya RoALT (Web UI) & Visualisasi"
     },
     {
-      "nama": "[Nama Anggota 4]",
-      "nim": "[NIM Anggota 4]",
+      "nama": "Devi Rahmawati",
+      "nim": "103112400088",
       "peran": "Analisis Hasil Pengujian & Penyusunan Laporan"
     }
   ],
-  "link_source_code": "[https://github.com/username/nama-repository-spr — Ganti dengan Link GitHub / Google Drive / Colab Anda]",
+  "link_source_code": "https://github.com/Tedyy1/tugas-spr-coclustering",
   "catatan_akses_source_code": "Pastikan repository GitHub atau folder Google Drive / Google Colab telah diberikan akses (Collaborator / Viewer) ke email dosen: yesy.diah@ittelkom-pwt.ac.id sebelum mengunggah laporan ke LMS."
 }
