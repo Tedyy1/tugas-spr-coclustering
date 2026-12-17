@@ -11,7 +11,7 @@ Proyek ini merupakan implementasi **Model-Based Recommender System (Non-Matrix F
 2. **Evaluasi 5-Fold Cross-Validation dengan 6 Metrik + Metrik Katalog Non-CV**
    - Metrik Cross-Validation (5-Fold): **RMSE**, **MAE**, **Precision@10**, **Recall@10**, **F1-Score@10**, dan **NDCG@10**.
    - Metrik Sistem Non-CV: **Catalog Coverage@10** dan **Intra-List Genre Diversity**.
-3. **User Interface Interaktif Bergaya RoALT (Starlette + Uvicorn)**
+3. **User Interface Interaktif (Starlette + Uvicorn)**
    - Desain monokrom gelap (`#0a0a0a` / `#111111`, lengkap dengan *Dark/Light Theme Toggle*), **Floating Dynamic Island** di *titlebar*, **Telemetry Strip**, **Colored-Dot Filter Chips**, dan **Master-Detail Inspector**.
    - **Halaman `Recommend`**: Input **Active User ID** (1–610), jumlah rekomendasi (**Top-N**), filter genre, batas minimum dukungan rating, daftar film rekomendasi + afinitas co-cluster ($\Delta$) + **dekomposisi rumus prediksi** ($\mu + b_u + b_i + \Delta$), serta *Active User Inspector* (`Overview`, `History`, `Clusters`).
    - **Halaman `Users`**: Direktori 610 pengguna dengan pencarian `Ctrl+F` dan filter 8 klaster.
