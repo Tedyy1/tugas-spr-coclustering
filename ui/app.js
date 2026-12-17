@@ -680,7 +680,7 @@ function renderEvaluationView() {
 function drawCvFoldsSvg(folds) {
   const W = 560, H = 228, padL = 42, padR = 16, padT = 26, padB = 30;
   const cw = W - padL - padR, ch = H - padT - padB;
-  const minY = 0.50, maxY = 0.92;
+  const minY = 0.46, maxY = 0.93;
   const xPos = (idx) => padL + (idx / (folds.length - 1)) * cw;
   const yPos = (val) => padT + (1 - (val - minY) / (maxY - minY)) * ch;
 
@@ -689,10 +689,11 @@ function drawCvFoldsSvg(folds) {
     { key: "ndcg_at_10", label: "NDCG@10", color: "#4ade80" },
     { key: "precision_at_10", label: "P@10", color: "#60a5fa" },
     { key: "mae", label: "MAE", color: "#c084fc" },
+    { key: "recall_at_10", label: "R@10", color: "#f87171" },
   ];
 
   let grid = "";
-  [0.55, 0.65, 0.75, 0.85].forEach((v) => {
+  [0.50, 0.60, 0.70, 0.80, 0.90].forEach((v) => {
     const y = yPos(v);
     grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--line)" stroke-dasharray="3 3"/>`;
     grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--fg-3)" font-family="var(--font-code)">${v.toFixed(2)}</text>`;
@@ -715,7 +716,7 @@ function drawCvFoldsSvg(folds) {
   let legend = series
     .map(
       (s, idx) =>
-        `<g transform="translate(${padL + idx * 105}, 12)"><circle cx="4" cy="-3" r="4" fill="${s.color}"/><text x="13" y="0" font-size="10.5" fill="var(--fg-2)">${s.label}</text></g>`
+        `<g transform="translate(${padL + idx * 96}, 12)"><circle cx="4" cy="-3" r="4" fill="${s.color}"/><text x="13" y="0" font-size="10.5" fill="var(--fg-2)">${s.label}</text></g>`
     )
     .join("");
 

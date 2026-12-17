@@ -62,7 +62,7 @@ def main() -> None:
             page.on("pageerror", lambda err: page_errors.append(str(err)))
 
             # 1. Recommend view — Active User #1
-            page.goto(f"{BASE_URL}/?uid=1&view=recommend", wait_until="networkidle")
+            page.goto(f"{BASE_URL}/?uid=1&view=recommend", wait_until="domcontentloaded")
             page.wait_for_selector(".rec-row", timeout=15000)
             time.sleep(0.9)
             out1 = SCREENSHOT_DIR / "01_ui_rekomendasi_user1.png"
@@ -70,7 +70,7 @@ def main() -> None:
             print(f"  Captured -> {out1.name}")
 
             # 2. Recommend view — Active User #414
-            page.goto(f"{BASE_URL}/?uid=414&view=recommend", wait_until="networkidle")
+            page.goto(f"{BASE_URL}/?uid=414&view=recommend", wait_until="domcontentloaded")
             page.wait_for_selector(".rec-row", timeout=15000)
             time.sleep(0.9)
             out2 = SCREENSHOT_DIR / "02_ui_rekomendasi_user414.png"
