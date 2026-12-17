@@ -1,0 +1,35 @@
+{
+  "mata_kuliah": "Sistem Pemberi Rekomendasi (SPR)",
+  "judul_tugas": "Implementasi Model-Based Collaborative Filtering Menggunakan Probabilistic Soft Co-Clustering pada Dataset MovieLens",
+  "institusi": "Institut Teknologi Telkom Purwokerto (Telkom University Purwokerto)",
+  "program_studi": "[Program Studi — misal: S1 Informatika / S1 Sains Data]",
+  "dosen_pengampu": "Yesy Diah Rosita",
+  "email_dosen": "yesy.diah@ittelkom-pwt.ac.id",
+  "nama_kelompok": "[Kelompok X — Ganti dengan Nomor Kelompok Anda]",
+  "kelas": "[Kelas — misal: IF-XX-XX]",
+  "tanggal_laporan": "2026",
+  "anggota": [
+    {
+      "nama": "[Nama Anggota 1 — Ketua Kelompok]",
+      "nim": "[NIM Anggota 1]",
+      "peran": "Koordinator, Implementasi Model Co-Clustering & Evaluasi"
+    },
+    {
+      "nama": "[Nama Anggota 2]",
+      "nim": "[NIM Anggota 2]",
+      "peran": "Eksplorasi Dataset, Pra-pemrosesan & Pengujian Cross-Validation"
+    },
+    {
+      "nama": "[Nama Anggota 3]",
+      "nim": "[NIM Anggota 3]",
+      "peran": "Pengembangan User Interface Bergaya RoALT (Web UI) & Visualisasi"
+    },
+    {
+      "nama": "[Nama Anggota 4]",
+      "nim": "[NIM Anggota 4]",
+      "peran": "Analisis Hasil Pengujian & Penyusunan Laporan"
+    }
+  ],
+  "link_source_code": "[https://github.com/username/nama-repository-spr — Ganti dengan Link GitHub / Google Drive / Colab Anda]",
+  "catatan_akses_source_code": "Pastikan repository GitHub atau folder Google Drive / Google Colab telah diberikan akses (Collaborator / Viewer) ke email dosen: yesy.diah@ittelkom-pwt.ac.id sebelum mengunggah laporan ke LMS."
+}

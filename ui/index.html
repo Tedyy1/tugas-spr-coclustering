@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPR·Rec — Soft Co-Clustering Recommender (RoALT UI)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23111111'/><rect x='4' y='4' width='7' height='7' rx='1.5' fill='%23f5f5f5'/><rect x='13' y='13' width='7' height='7' rx='1.5' fill='%234ade80'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- ==================================================================== -->
+    <!-- RoALT-STYLE TITLEBAR + FLOATING DYNAMIC ISLAND                       -->
+    <!-- ==================================================================== -->
+    <header class="titlebar" role="banner">
+      <div class="titlebar-start">
+        <button class="app-menu-btn" id="brandBtn" type="button" title="Model-Based CF: Probabilistic Soft Co-Clustering">
+          <span class="brand-glyph" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor" opacity="0.95"/>
+              <rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor" opacity="0.45"/>
+              <rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor" opacity="0.45"/>
+              <rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor" opacity="0.95"/>
+            </svg>
+          </span>
+          <span class="wordmark">SPR·Rec</span>
+          <svg class="app-menu-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <span class="title-pill-meta" title="Dataset MovieLens ml-latest-small">MovieLens 100K</span>
+        <span class="title-pill-meta subtle" title="Non-Matrix Factorization">Non-MF</span>
+      </div>
+
+      <div class="titlebar-center">
+        <nav class="island" id="navIsland" aria-label="Navigasi utama">
+          <div class="island-row" id="islandRow">
+            <div class="island-drop" id="islandDrop" aria-hidden="true"></div>
+
+            <button class="island-item" data-view="recommend" aria-current="page" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <span class="island-label">Recommend</span>
+            </button>
+
+            <button class="island-item" data-view="users" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="island-label">Users</span>
+              <span class="island-count" id="islandUserCount">610</span>
+            </button>
+
+            <button class="island-item" data-view="evaluation" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span class="island-label">Evaluation</span>
+            </button>
+
+            <button class="island-item" data-view="clusters" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="island-label">Clusters</span>
+            </button>
+
+            <span class="island-sep" aria-hidden="true"></span>
+
+            <button class="island-capsule" id="modelCapsule" type="button" title="Lihat detail evaluasi model Soft Co-Clustering">
+              <svg class="capsule-ring" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+                <circle class="ring-track" cx="10" cy="10" r="7.5"/>
+                <circle class="ring-value" cx="10" cy="10" r="7.5" stroke-dasharray="47.12" stroke-dashoffset="9.15"/>
+              </svg>
+              <span id="capsuleModelLabel">8×8</span>
+              <span class="capsule-detail" id="capsuleModelDetail">Soft Co-Clust · RMSE 0.8617</span>
+            </button>
+
+            <button class="island-capsule live-pill" id="liveUsersPill" type="button" title="610 active users siap diuji">
+              <span class="online-dot"></span>
+              <span id="liveUsersCount">610</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="titlebar-end">
+        <div class="title-tools">
+          <button class="wc" id="btnRandomTop" type="button" title="Pilih Active User acak">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          </button>
+          <button class="wc" id="btnThemeToggle" type="button" title="Ganti tema Dark / Light">
+            <svg id="themeIconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg id="themeIconMoon" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <button class="wc" id="btnFocusSearch" type="button" title="Fokus pencarian (Ctrl+F)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================================================================== -->
+    <!-- MAIN STAGE                                                           -->
+    <!-- ==================================================================== -->
+    <main class="stage scroll" id="mainStage">
+      <!-- ==================== VIEW 1: RECOMMEND =========================== -->
+      <section class="page view" id="view-recommend">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Recommend</h1>
+            <p class="page-sub" id="recSubtitle">
+              Active User #1 · Probabilistic Soft Co-Clustering (k=8, l=8, β=0.6) · Non-Matrix Factorization
+            </p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-sm" id="btnRandomUser" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
+              Random User
+            </button>
+            <button class="btn btn-sm" id="btnExportCsv" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              Export CSV
+            </button>
+            <button class="btn btn-sm btn-primary" id="btnBrowseAllUsers" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              Browse 610 Users
+            </button>
+          </div>
+        </div>
+
+        <!-- RoALT Floating Telemetry Strip (exact home.webp inspiration) -->
+        <div class="telemetry-strip">
+          <span class="status-pill tone-ok">
+            <span class="status-mark"></span>
+            <span>Model Ready</span>
+          </span>
+
+          <div class="tele-item">
+            <span class="tele-lbl">RMSE</span>
+            <span class="meter tele-meter" data-tone="ok"><span class="meter-fill" style="--pct: 83%;"></span></span>
+            <span class="tele-val mono" id="teleRmse">0.8617</span>
+          </div>
+          <div class="tele-item">
+            <span class="tele-lbl">MAE</span>
+            <span class="meter tele-meter"><span class="meter-fill" style="--pct: 87%;"></span></span>
+            <span class="tele-val mono" id="teleMae">0.6620</span>
+          </div>
+          <div class="tele-item">
+            <span class="tele-lbl">P@10</span>
+            <span class="meter tele-meter" data-tone="ok"><span class="meter-fill" style="--pct: 76.3%;"></span></span>
+            <span class="tele-val mono" id="teleP10">76.3%</span>
+          </div>
+          <div class="tele-item">
+            <span class="tele-lbl">NDCG@10</span>
+            <span class="meter tele-meter"><span class="meter-fill" style="--pct: 80.6%;"></span></span>
+            <span class="tele-val mono" id="teleNdcg">0.8057</span>
+          </div>
+
+          <div class="tele-spacer"></div>
+
+          <div class="seg-group" id="recDensitySeg" role="radiogroup" aria-label="Mode tampilan rekomendasi">
+            <button class="seg" data-density="detailed" aria-checked="true" type="button">Detailed</button>
+            <button class="seg" data-density="compact" aria-checked="false" type="button">Compact</button>
+          </div>
+        </div>
+
+        <!-- RoALT Control & Filter Row (Active User ID Input + Search + Genre Dot Chips) -->
+        <div class="toolbar-row">
+          <div class="uid-control" title="Masukkan User ID aktif (1 – 610)">
+            <span class="uid-prefix">Active User ID</span>
+            <button class="uid-step" id="btnUidDec" type="button" aria-label="User sebelumnya">−</button>
+            <input type="number" id="inputUserId" class="uid-input mono" min="1" max="610" value="1" />
+            <button class="uid-step" id="btnUidInc" type="button" aria-label="User berikutnya">+</button>
+          </div>
+
+          <div class="search-wrap">
+            <svg class="search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="inputMovieSearch" class="field field-search" placeholder="Filter recommended movies by title, genre, id..." />
+            <span class="search-kbd"><span class="kbd">Ctrl</span><span class="kbd">F</span></span>
+          </div>
+
+          <select id="selectTopN" class="chip-select" aria-label="Jumlah rekomendasi Top-N">
+            <option value="5">Top 5</option>
+            <option value="10" selected>Top 10</option>
+            <option value="15">Top 15</option>
+            <option value="20">Top 20</option>
+          </select>
+
+          <select id="selectMinVotes" class="chip-select" aria-label="Minimum rating film">
+            <option value="1">Min 1 vote</option>
+            <option value="5">Min 5 votes</option>
+            <option value="10" selected>Min 10 votes</option>
+            <option value="25">Min 25 votes</option>
+            <option value="50">Min 50 votes</option>
+          </select>
+        </div>
+
+        <!-- Colored-Dot Genre Filter Chips (exact accounts.webp style) -->
+        <div class="chips-bar" id="genreChipsBar" role="group" aria-label="Filter genre"></div>
+
+        <!-- Two-Pane Master-Detail Layout -->
+        <div class="master-detail">
+          <!-- LEFT: Recommended Movies Panel -->
+          <div class="panel list-panel">
+            <div class="panel-head">
+              <div class="panel-head-left">
+                <span class="panel-col-title" id="recListTitle">Top-10 Recommended Movies for User #1</span>
+                <span class="tag" id="recCountTag">10 items</span>
+              </div>
+              <span class="meta">Klik film untuk melihat uraian rumus prediksi</span>
+            </div>
+
+            <div class="rec-list" id="recListContainer"></div>
+
+            <!-- Selected Movie Prediction Breakdown Bar -->
+            <div class="formula-breakdown" id="formulaBreakdown"></div>
+
+            <div class="panel-foot">
+              <span id="recFootLeft">Soft Co-Clustering (k=8, l=8, β=0.6) · Non-Matrix Factorization</span>
+              <span class="mono">MovieLens ml-latest-small</span>
+            </div>
+          </div>
+
+          <!-- RIGHT: Active User Inspector Panel (exact accounts.webp inspector!) -->
+          <aside class="panel inspector-panel" id="userInspector">
+            <div class="insp-header">
+              <div class="user-avatar" id="inspAvatar">U1</div>
+              <div class="insp-title-block">
+                <div class="insp-name-row">
+                  <span class="insp-name" id="inspName">User #1</span>
+                  <span class="tag mono" id="inspClusterTag">CL 7</span>
+                </div>
+                <div class="meta mono" id="inspMeta">232 ratings · Avg ★ 4.37</div>
+              </div>
+            </div>
+
+            <div class="seg-group insp-tabs" id="inspTabs" role="tablist">
+              <button class="seg" data-tab="overview" aria-checked="true" type="button">Overview</button>
+              <button class="seg" data-tab="history" aria-checked="false" type="button">History</button>
+              <button class="seg" data-tab="clusters" aria-checked="false" type="button">Clusters</button>
+            </div>
+
+            <div class="insp-body scroll" id="inspBody"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: USERS (610 ACTIVE USERS) ============ -->
+      <section class="page view hidden" id="view-users">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Active Users</h1>
+            <div class="page-sub-row">
+              <span class="page-sub" id="usersTotalSub">610 total</span>
+              <span class="status-pill tone-ok"><span class="status-mark"></span><span>8 User Clusters</span></span>
+            </div>
+          </div>
+          <div class="page-actions">
+            <select id="selectUserSort" class="chip-select" aria-label="Urutkan pengguna">
+              <option value="id_asc">Sort: User ID ↑</option>
+              <option value="ratings_desc">Sort: Most Ratings ↓</option>
+              <option value="avg_desc">Sort: Highest Avg ★</option>
+              <option value="prob_desc">Sort: Cluster Prob ↓</option>
+            </select>
+            <button class="btn btn-sm btn-primary" id="btnOpenSelectedUser" type="button">
+              Open Recommendations →
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="search-wrap wide">
+            <svg class="search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="inputUserSearch" class="field field-search" placeholder="Filter by user ID, genre, movie..." />
+            <span class="search-kbd"><span class="kbd">Ctrl</span><span class="kbd">F</span></span>
+          </div>
+          <div class="chips-bar inline" id="userClusterChips"></div>
+        </div>
+
+        <div class="master-detail">
+          <div class="panel list-panel">
+            <div class="table-scroll scroll">
+              <table class="roalt-table" id="usersTable">
+                <thead>
+                  <tr>
+                    <th style="width: 30%;">Active User</th>
+                    <th style="width: 22%;">Primary Cluster</th>
+                    <th style="width: 14%;">Ratings</th>
+                    <th style="width: 14%;">Avg ★</th>
+                    <th style="width: 20%;">Top Genres</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+            <div class="panel-foot">
+              <span id="usersMatchedLabel">Showing 610 of 610 users</span>
+              <span class="mono">MovieLens ml-latest-small</span>
+            </div>
+          </div>
+
+          <aside class="panel inspector-panel" id="usersPreviewInspector">
+            <div class="insp-body scroll" id="usersPreviewBody"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: EVALUATION (5-FOLD CV) ============== -->
+      <section class="page view hidden" id="view-evaluation">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Evaluation</h1>
+            <p class="page-sub">5-Fold Cross-Validation (6 Metrik Prediksi &amp; Ranking) + Evaluasi Katalog Non-CV</p>
+          </div>
+          <div class="page-actions">
+            <span class="status-pill tone-ok"><span class="status-mark"></span><span>Best: Soft Co-Clustering (8×8, β=0.6)</span></span>
+          </div>
+        </div>
+
+        <!-- 6 Metric Cards -->
+        <div class="stat-grid-6" id="evalStatCards"></div>
+
+        <!-- Dual Charts Row -->
+        <div class="two-col-grid">
+          <div class="panel card-pad">
+            <div class="card-head">
+              <div>
+                <h2 class="section-title">5-Fold CV Stability</h2>
+                <p class="meta">Konsistensi RMSE, MAE, Precision@10 &amp; NDCG@10 lintas 5 fold</p>
+              </div>
+              <span class="tag mono">K = 10 · θ ≥ 3.5</span>
+            </div>
+            <div id="svgCvFoldsChart" class="svg-chart-box"></div>
+          </div>
+
+          <div class="panel card-pad">
+            <div class="card-head">
+              <div>
+                <h2 class="section-title">Model &amp; Cluster Comparison</h2>
+                <p class="meta">RMSE (lebih rendah lebih baik) — Baseline vs Hard vs Soft Co-Clustering</p>
+              </div>
+              <span class="tag mono">8 Konfigurasi</span>
+            </div>
+            <div id="svgModelCompChart" class="svg-chart-box"></div>
+          </div>
+        </div>
+
+        <!-- Fold-by-Fold Detail Table -->
+        <div class="panel card-pad mt-16">
+          <div class="card-head">
+            <div>
+              <h2 class="section-title">Detail Hasil per Fold — Soft Co-Clustering (k=8, l=8, β=0.6)</h2>
+              <p class="meta">80% data latih (~80.669 rating) dan 20% data uji (~20.167 rating) pada setiap fold</p>
+            </div>
+            <span class="tag mono" id="evalTotalTimeTag">Total 8.00s</span>
+          </div>
+          <div class="table-wrap">
+            <table class="roalt-table compact" id="foldsTable">
+              <thead>
+                <tr>
+                  <th>Fold</th>
+                  <th class="num-col">Train</th>
+                  <th class="num-col">Test</th>
+                  <th class="num-col">RMSE</th>
+                  <th class="num-col">MAE</th>
+                  <th class="num-col">Precision@10</th>
+                  <th class="num-col">Recall@10</th>
+                  <th class="num-col">F1@10</th>
+                  <th class="num-col">NDCG@10</th>
+                  <th class="num-col">Time</th>
+                </tr>
+              </thead>
+              <tbody id="foldsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Full 8-Model Comparison Table + Non-CV Cards -->
+        <div class="two-col-grid asymmetric mt-16">
+          <div class="panel card-pad">
+            <div class="card-head">
+              <div>
+                <h2 class="section-title">Perbandingan 8 Konfigurasi Model (5-Fold CV)</h2>
+                <p class="meta">Pembuktian trade-off bias-variance jumlah klaster (k, l)</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="roalt-table compact">
+                <thead>
+                  <tr>
+                    <th>Model / Konfigurasi</th>
+                    <th class="num-col">RMSE</th>
+                    <th class="num-col">MAE</th>
+                    <th class="num-col">P@10</th>
+                    <th class="num-col">R@10</th>
+                    <th class="num-col">F1@10</th>
+                    <th class="num-col">NDCG@10</th>
+                  </tr>
+                </thead>
+                <tbody id="expTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel card-pad">
+            <div class="card-head">
+              <div>
+                <h2 class="section-title">Non-CV System Metrics</h2>
+                <p class="meta">Evaluasi Top-10 seluruh 610 pengguna pada model final</p>
+              </div>
+            </div>
+            <div id="nonCvMetricsBox" class="non-cv-stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: CLUSTERS & DATASET ================== -->
+      <section class="page view hidden" id="view-clusters">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Clusters &amp; Dataset</h1>
+            <p class="page-sub">Matriks Afinitas Co-Cluster Δ (8×8), Kurva Konvergensi Soft EM, dan Eksplorasi MovieLens</p>
+          </div>
+          <div class="page-actions">
+            <span class="tag mono" id="datasetSparsityTag">Sparsity 98.30%</span>
+          </div>
+        </div>
+
+        <!-- Interactive 8x8 Heatmap + Cell Inspector -->
+        <div class="master-detail">
+          <div class="panel card-pad">
+            <div class="card-head">
+              <div>
+                <h2 class="section-title">Interactive Co-Cluster Affinity Matrix (Δ)</h2>
+                <p class="meta">Klik sel (User Cluster × Item Cluster) untuk menginspeksi film representatif dan afinitasnya</p>
+              </div>
+              <div class="heat-legend">
+                <span class="meta">−1.0</span>
+                <span class="heat-grad"></span>
+                <span class="meta">+0.6</span>
+              </div>
+            </div>
+            <div id="coclusterHeatmap" class="heatmap-wrap"></div>
+          </div>
+
+          <aside class="panel inspector-panel">
+            <div class="insp-body scroll" id="clusterCellInspector"></div>
+          </aside>
+        </div>
+
+        <!-- Convergence Curve + Rating Distribution -->
+        <div class="two-col-grid mt-16">
+          <div class="panel card-pad">
+            <div class="card-head">
+              <div>
+                <h2 class="section-title">Soft EM Convergence Curve</h2>
+                <p class="meta">Training RMSE lintas 25 epoch (warm-start epoch 1–2 → Soft EM β=0.6)</p>
+              </div>
+              <span class="tag mono" id="convFinalTag">0.8349 → 0.7889</span>
+            </div>
+            <div id="svgConvergenceChart" class="svg-chart-box"></div>
+          </div>
+
+          <div class="panel card-pad">
+            <div class="card-head">
+              <div>
+                <h2 class="section-title">Rating Distribution (MovieLens)</h2>
+                <p class="meta">100.836 rating skala 0.5–5.0 · Batas relevan ≥ 3.5</p>
+              </div>
+              <span class="tag mono">Mean 3.5016</span>
+            </div>
+            <div id="svgRatingDistChart" class="svg-chart-box"></div>
+          </div>
+        </div>
+
+        <!-- Mathematical Reference Card -->
+        <div class="panel card-pad mt-16">
+          <div class="card-head">
+            <div>
+              <h2 class="section-title">Formulasi Matematis Probabilistic Soft Co-Clustering (Non-Matrix Factorization)</h2>
+              <p class="meta">Referensi: George &amp; Merugu (ICDM 2005) · Banerjee et al. (JMLR 2007)</p>
+            </div>
+            <span class="status-pill tone-info"><span class="status-mark"></span><span>Model-Based CF</span></span>
+          </div>
+          <div class="formula-pill-card mono">
+            r̂(u, i) = clip<sub>[0.5, 5.0]</sub> ( μ + b<sub>u</sub> + b<sub>i</sub> + Σ<sub>c<sub>u</sub>=1..8</sub> Σ<sub>c<sub>i</sub>=1..8</sub> P(c<sub>u</sub> | u) · Δ<sub>c<sub>u</sub>, c<sub>i</sub></sub> · P(c<sub>i</sub> | i) )
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

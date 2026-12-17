@@ -1,0 +1,1144 @@
+{
+  "dataset_stats": {
+    "n_ratings": 100836,
+    "n_users": 610,
+    "n_movies_catalog": 9742,
+    "n_movies_rated": 9724,
+    "n_tags": 3683,
+    "rating_min": 0.5,
+    "rating_max": 5.0,
+    "rating_mean": 3.501556983616962,
+    "rating_median": 3.5,
+    "rating_std": 1.042529239060635,
+    "sparsity_rated_pct": 98.30003169443864,
+    "sparsity_catalog_pct": 98.30317267467883,
+    "user_ratings_min": 20,
+    "user_ratings_max": 2698,
+    "user_ratings_mean": 165.30491803278687,
+    "user_ratings_median": 70.5,
+    "movie_ratings_min": 1,
+    "movie_ratings_max": 329,
+    "movie_ratings_mean": 10.369806663924312,
+    "movie_ratings_median": 3.0,
+    "date_start": "1996-03-29",
+    "date_end": "2018-09-24",
+    "rating_distribution": {
+      "0.5": 1370,
+      "1.0": 2811,
+      "1.5": 1791,
+      "2.0": 7551,
+      "2.5": 5550,
+      "3.0": 20047,
+      "3.5": 13136,
+      "4.0": 26818,
+      "4.5": 8551,
+      "5.0": 13211
+    },
+    "top_genres": {
+      "Drama": 4361,
+      "Comedy": 3756,
+      "Thriller": 1894,
+      "Action": 1828,
+      "Romance": 1596,
+      "Adventure": 1263,
+      "Crime": 1199,
+      "Sci-Fi": 980,
+      "Horror": 978,
+      "Fantasy": 779,
+      "Children": 664,
+      "Animation": 611,
+      "Mystery": 573,
+      "Documentary": 440,
+      "War": 382
+    }
+  },
+  "best_model": {
+    "label": "Soft Co-Clustering (k=8, l=8, β=0.6)",
+    "params": {
+      "n_cltr_u": 8,
+      "n_cltr_i": 8,
+      "n_epochs": 25,
+      "reg_user": 5.0,
+      "reg_item": 10.0,
+      "reg_cocluster": 35.0,
+      "beta": 0.6
+    },
+    "cv": {
+      "n_splits": 5,
+      "k": 10,
+      "threshold": 3.5,
+      "total_seconds": 7.998,
+      "folds": [
+        {
+          "fold": 1,
+          "train_size": 80668,
+          "test_size": 20168,
+          "rmse": 0.8699214909669505,
+          "mae": 0.6649181978639623,
+          "precision_at_10": 0.7554750019808256,
+          "recall_at_10": 0.5299255726211526,
+          "f1_at_10": 0.5582227543086482,
+          "ndcg_at_10": 0.8101203423522172,
+          "fit_eval_seconds": 1.579
+        },
+        {
+          "fold": 2,
+          "train_size": 80669,
+          "test_size": 20167,
+          "rmse": 0.8592473096857962,
+          "mae": 0.6614773100282829,
+          "precision_at_10": 0.768781512605042,
+          "recall_at_10": 0.5360100602582942,
+          "f1_at_10": 0.5725911359677736,
+          "ndcg_at_10": 0.8007506972970091,
+          "fit_eval_seconds": 1.504
+        },
+        {
+          "fold": 3,
+          "train_size": 80669,
+          "test_size": 20167,
+          "rmse": 0.8510220219763557,
+          "mae": 0.6547258196352912,
+          "precision_at_10": 0.7700955593029792,
+          "recall_at_10": 0.5300610667918321,
+          "f1_at_10": 0.5665945483809736,
+          "ndcg_at_10": 0.8088694999575214,
+          "fit_eval_seconds": 1.566
+        },
+        {
+          "fold": 4,
+          "train_size": 80669,
+          "test_size": 20167,
+          "rmse": 0.8592535212870469,
+          "mae": 0.6608941582215879,
+          "precision_at_10": 0.7626566764713676,
+          "recall_at_10": 0.5346183683950889,
+          "f1_at_10": 0.5646996336805605,
+          "ndcg_at_10": 0.8115755102140967,
+          "fit_eval_seconds": 1.527
+        },
+        {
+          "fold": 5,
+          "train_size": 80669,
+          "test_size": 20167,
+          "rmse": 0.8691398498381762,
+          "mae": 0.6678503038910701,
+          "precision_at_10": 0.7571156954712882,
+          "recall_at_10": 0.5229294908895142,
+          "f1_at_10": 0.5600532721799869,
+          "ndcg_at_10": 0.7973473976143661,
+          "fit_eval_seconds": 1.808
+        }
+      ],
+      "summary": {
+        "rmse_mean": 0.8617168387508652,
+        "rmse_std": 0.007889281085123623,
+        "mae_mean": 0.6619731579280389,
+        "mae_std": 0.004928187362781047,
+        "precision_at_10_mean": 0.7628248891663005,
+        "precision_at_10_std": 0.006614152191030785,
+        "recall_at_10_mean": 0.5307089117911763,
+        "recall_at_10_std": 0.005121980548869453,
+        "f1_at_10_mean": 0.5644322689035886,
+        "f1_at_10_std": 0.00567995889165185,
+        "ndcg_at_10_mean": 0.8057326894870421,
+        "ndcg_at_10_std": 0.0062921180379305166
+      }
+    },
+    "cluster_summary": {
+      "n_cltr_u": 8,
+      "n_cltr_i": 8,
+      "beta": 0.6,
+      "reg_user": 5.0,
+      "reg_item": 10.0,
+      "reg_cocluster": 35.0,
+      "user_cluster_sizes": [
+        109,
+        68,
+        39,
+        83,
+        66,
+        75,
+        104,
+        66
+      ],
+      "item_cluster_sizes": [
+        511,
+        655,
+        709,
+        1352,
+        231,
+        990,
+        2359,
+        2917
+      ],
+      "user_cluster_means": [
+        3.6796836957326584,
+        3.6192946852120906,
+        3.24662476260881,
+        3.6886673771586227,
+        3.2766911439822195,
+        3.5151257320612608,
+        3.4690668199458488,
+        3.5413418154049285
+      ],
+      "item_cluster_means": [
+        3.5383898553772437,
+        3.6733434642574703,
+        3.4703856072498773,
+        3.434381183024343,
+        3.563977505323631,
+        3.1989416048981782,
+        3.7604613595700447,
+        3.085385725690366
+      ],
+      "cocluster_delta": [
+        [
+          -0.026371082324260674,
+          -0.011619576459128018,
+          0.03684651709312585,
+          -0.02586047779067121,
+          -0.022575325248098986,
+          0.056677230482280364,
+          -0.04791498156359079,
+          0.0904662489142473
+        ],
+        [
+          0.1394865088303768,
+          0.013499121574475208,
+          -0.3761012319931467,
+          0.3275240963427652,
+          0.12793609300741585,
+          0.01346585025979703,
+          0.19893403208682486,
+          -0.8314393620197716
+        ],
+        [
+          0.1955110224180112,
+          0.08798405207251625,
+          -0.20417320759074303,
+          0.58637055328702,
+          0.09853326635261647,
+          -0.8932803771806742,
+          0.27926345362017324,
+          -0.3217826718867569
+        ],
+        [
+          -0.02325606831681329,
+          -0.010457230712799572,
+          0.029223654107010315,
+          -0.014735798592012806,
+          -0.020056385155901378,
+          0.051754342609089184,
+          -0.03844092729512664,
+          0.07768142473921306
+        ],
+        [
+          0.028565585563558534,
+          0.158134696957544,
+          -0.01553865501220352,
+          -0.07221426863860987,
+          0.061988675160628566,
+          -0.28555788291407447,
+          0.29119908064878625,
+          -0.40713667886133215
+        ],
+        [
+          0.07361078809589977,
+          -0.21014836794053718,
+          0.18021558593389023,
+          0.25123926328767904,
+          0.0007359538759602661,
+          0.2961802719200268,
+          -0.7269522724496819,
+          0.47446181652559677
+        ],
+        [
+          -0.0063201264327281065,
+          0.03089949765489059,
+          -0.02960877593484251,
+          0.022424847912763744,
+          0.003284012539967531,
+          -0.0554070204615335,
+          0.09792363813897643,
+          -0.12376421846410478
+        ],
+        [
+          -0.05976885801916007,
+          0.12933139443206623,
+          0.22433352270358567,
+          -1.0920505713756035,
+          0.01262309028269637,
+          0.1026735726506786,
+          -0.03382925198880066,
+          0.17507271379372497
+        ]
+      ],
+      "cocluster_means": [
+        [
+          3.65526353676565,
+          3.8079448765516872,
+          3.6927341978832326,
+          3.5733704035697853,
+          3.6850899138633255,
+          3.50272041302318,
+          3.8369243495266043,
+          3.4492028074287076
+        ],
+        [
+          3.796517166435111,
+          3.7340002049472494,
+          3.125613523423683,
+          3.963223115810067,
+          3.7939544223256245,
+          3.426388000432202,
+          3.992589512899142,
+          2.3496679091934425
+        ],
+        [
+          3.480343975474478,
+          3.500680483830076,
+          3.001563835846475,
+          3.8370305277461454,
+          3.399464824503484,
+          2.0197458226205978,
+          3.801584257687117,
+          2.571782098035086
+        ],
+        [
+          3.668177636616529,
+          3.81457118026014,
+          3.6899598328038574,
+          3.600131381488834,
+          3.6965587807620244,
+          3.5081883135317082,
+          3.852060045006067,
+          3.445029706708886
+        ],
+        [
+          3.3280952627716656,
+          3.57150866037876,
+          3.237182323217431,
+          3.1682631455977766,
+          3.383146854952425,
+          2.7773694700159264,
+          3.7839509650596237,
+          2.5756435696713833
+        ],
+        [
+          3.5923729263714828,
+          3.423324424803935,
+          3.7027184318899153,
+          3.72424691840057,
+          3.5379336487023316,
+          3.64184964332022,
+          2.9394294398320038,
+          3.78677653881378
+        ],
+        [
+          3.4766387798271947,
+          3.6371364157032504,
+          3.4079188420464313,
+          3.4165184745805215,
+          3.5087848169906812,
+          3.1839827525859583,
+          3.7935831685943806,
+          3.0342508924291263
+        ],
+        [
+          3.4771968529432913,
+          3.819616296361241,
+          3.7596383557362425,
+          2.28198657925395,
+          3.5814695218482404,
+          3.433263182228319,
+          3.718417603692172,
+          3.4551858552119223
+        ]
+      ],
+      "cocluster_counts": [
+        [
+          1446.0089368870176,
+          2151.768533072208,
+          2110.144574780492,
+          922.8106729294896,
+          1557.9776382315122,
+          1257.9393417624187,
+          2383.892581010048,
+          1460.9476110864134
+        ],
+        [
+          1182.27058607077,
+          1656.3797119613548,
+          1289.1384544660884,
+          931.1234034992094,
+          1257.9304673851477,
+          777.8163546219453,
+          2216.806633461673,
+          772.9602530117398
+        ],
+        [
+          616.6902875978042,
+          870.285830060161,
+          818.3406030744596,
+          473.65098826515816,
+          654.6396947351841,
+          556.0869766137599,
+          1028.8906778802616,
+          624.0440541027189
+        ],
+        [
+          1454.3635620374062,
+          2155.2608027805554,
+          2095.690008717702,
+          933.6513102502611,
+          1565.8891569070765,
+          1244.7601999951294,
+          2416.754274504282,
+          1438.6025713931233
+        ],
+        [
+          2226.5749540626825,
+          2883.583464816308,
+          2762.399305560785,
+          1638.3307284823259,
+          2340.536138733352,
+          1989.3927696044277,
+          3237.2173081221067,
+          2232.0828725435927
+        ],
+        [
+          946.6146712208182,
+          1332.6412857543066,
+          1428.019992791073,
+          629.8481123727242,
+          1005.7888206222283,
+          897.2676089135698,
+          1356.4445083287667,
+          1075.6016629373491
+        ],
+        [
+          2551.9995015571967,
+          3354.523347480491,
+          3090.8502541261955,
+          1955.5545781410272,
+          2683.8139865271437,
+          2200.1174636179494,
+          3882.064559691024,
+          2363.6648146689627
+        ],
+        [
+          894.3103595308478,
+          1350.8490321449772,
+          1404.4581518708355,
+          586.2211473259827,
+          960.21067380031,
+          847.2206382320024,
+          1427.4034638153548,
+          976.8770694506934
+        ]
+      ],
+      "epochs_run": 25,
+      "training_rmse_history": [
+        0.8349499635351353,
+        0.81396686592386,
+        0.7765590530307297,
+        0.8008337248141062,
+        0.8106184794449135,
+        0.815530732729522,
+        0.8166449885363736,
+        0.8156944912155574,
+        0.8142135936755758,
+        0.8125362051950165,
+        0.8103247144260041,
+        0.8082668308311751,
+        0.8056748182918901,
+        0.8023628057909267,
+        0.7994398925119032,
+        0.7970362107912949,
+        0.7950615690111729,
+        0.7935095694667937,
+        0.7922622902512868,
+        0.7912908737089552,
+        0.7905087023137081,
+        0.7899384760971883,
+        0.7895285842930516,
+        0.7892439185107423,
+        0.7890341325112249,
+        0.7888706605966773
+      ]
+    }
+  },
+  "experiments": [
+    {
+      "label": "Baseline 1: Global Mean",
+      "short_label": "Baseline: Global Mean",
+      "type": "baseline",
+      "params": {},
+      "summary": {
+        "rmse_mean": 1.0425153204446844,
+        "rmse_std": 0.006679071330432827,
+        "mae_mean": 0.827143974562377,
+        "mae_std": 0.005032974773053539,
+        "precision_at_10_mean": 0.5343027345540442,
+        "precision_at_10_std": 0.2987476153125522,
+        "recall_at_10_mean": 0.5040277534148145,
+        "recall_at_10_std": 0.2817798145836069,
+        "f1_at_10_mean": 0.4570536592194762,
+        "f1_at_10_std": 0.25555692996279833,
+        "ndcg_at_10_mean": 0.7052436695886047,
+        "ndcg_at_10_std": 0.003279304129922095
+      },
+      "total_seconds": 0.365
+    },
+    {
+      "label": "Baseline 2: User-Item Bias",
+      "short_label": "Baseline: User-Item Bias",
+      "type": "baseline",
+      "params": {
+        "reg_user": 5.0,
+        "reg_item": 10.0
+      },
+      "summary": {
+        "rmse_mean": 0.871896295378759,
+        "rmse_std": 0.007887660510671616,
+        "mae_mean": 0.6714459561076025,
+        "mae_std": 0.004646285295521335,
+        "precision_at_10_mean": 0.7463824020686283,
+        "precision_at_10_std": 0.005702055117584772,
+        "recall_at_10_mean": 0.5198232663073133,
+        "recall_at_10_std": 0.004457110324156237,
+        "f1_at_10_mean": 0.5519068349794861,
+        "f1_at_10_std": 0.00503086852103101,
+        "ndcg_at_10_mean": 0.8023627699714933,
+        "ndcg_at_10_std": 0.005045740029469557
+      },
+      "total_seconds": 0.348
+    },
+    {
+      "label": "Hard Co-Clustering (k=3, l=3, Klasik)",
+      "short_label": "Hard Co-Clust (3×3)",
+      "type": "hard_coclustering",
+      "params": {
+        "n_cltr_u": 3,
+        "n_cltr_i": 3,
+        "n_epochs": 25
+      },
+      "summary": {
+        "rmse_mean": 0.9142474965848418,
+        "rmse_std": 0.006435508236109575,
+        "mae_mean": 0.6977577328360504,
+        "mae_std": 0.0038742464150725076,
+        "precision_at_10_mean": 0.7430099733358885,
+        "precision_at_10_std": 0.006157483186129675,
+        "recall_at_10_mean": 0.5317355914008124,
+        "recall_at_10_std": 0.007322396352718447,
+        "f1_at_10_mean": 0.5607303640362723,
+        "f1_at_10_std": 0.006316976701610332,
+        "ndcg_at_10_mean": 0.7875904285573246,
+        "ndcg_at_10_std": 0.005994212804137775
+      },
+      "total_seconds": 1.337
+    },
+    {
+      "label": "Soft Co-Clustering (k=4, l=4, β=0.6)",
+      "short_label": "Soft Co-Clust (4×4)",
+      "type": "soft_coclustering",
+      "params": {
+        "n_cltr_u": 4,
+        "n_cltr_i": 4,
+        "n_epochs": 25,
+        "reg_user": 5.0,
+        "reg_item": 10.0,
+        "reg_cocluster": 25.0,
+        "beta": 0.6
+      },
+      "summary": {
+        "rmse_mean": 0.8641489127499193,
+        "rmse_std": 0.0046185098717171184,
+        "mae_mean": 0.6643775157430147,
+        "mae_std": 0.0026009919255937414,
+        "precision_at_10_mean": 0.756350368434376,
+        "precision_at_10_std": 0.0077509370202465035,
+        "recall_at_10_mean": 0.5269005980009649,
+        "recall_at_10_std": 0.007045343867225774,
+        "f1_at_10_mean": 0.5602976826200127,
+        "f1_at_10_std": 0.00717010208541852,
+        "ndcg_at_10_mean": 0.8058184501047879,
+        "ndcg_at_10_std": 0.00702082633772795
+      },
+      "total_seconds": 4.989
+    },
+    {
+      "label": "Soft Co-Clustering (k=5, l=5, β=0.6)",
+      "short_label": "Soft Co-Clust (5×5)",
+      "type": "soft_coclustering",
+      "params": {
+        "n_cltr_u": 5,
+        "n_cltr_i": 5,
+        "n_epochs": 25,
+        "reg_user": 5.0,
+        "reg_item": 10.0,
+        "reg_cocluster": 25.0,
+        "beta": 0.6
+      },
+      "summary": {
+        "rmse_mean": 0.8644696804684106,
+        "rmse_std": 0.00553514848627151,
+        "mae_mean": 0.6645310885057556,
+        "mae_std": 0.0037980460169713885,
+        "precision_at_10_mean": 0.7585889495785533,
+        "precision_at_10_std": 0.009343325354634403,
+        "recall_at_10_mean": 0.5273085049566454,
+        "recall_at_10_std": 0.0075671559529046275,
+        "f1_at_10_mean": 0.5612381030528192,
+        "f1_at_10_std": 0.00786667088204775,
+        "ndcg_at_10_mean": 0.8049805946912162,
+        "ndcg_at_10_std": 0.007426591024474081
+      },
+      "total_seconds": 5.827
+    },
+    {
+      "label": "Soft Co-Clustering (k=6, l=6, β=0.6)",
+      "short_label": "Soft Co-Clust (6×6)",
+      "type": "soft_coclustering",
+      "params": {
+        "n_cltr_u": 6,
+        "n_cltr_i": 6,
+        "n_epochs": 25,
+        "reg_user": 5.0,
+        "reg_item": 10.0,
+        "reg_cocluster": 30.0,
+        "beta": 0.6
+      },
+      "summary": {
+        "rmse_mean": 0.8640815318913836,
+        "rmse_std": 0.011149257832842908,
+        "mae_mean": 0.6637744858432125,
+        "mae_std": 0.007108636206679761,
+        "precision_at_10_mean": 0.7591656201869207,
+        "precision_at_10_std": 0.007479945903348992,
+        "recall_at_10_mean": 0.528980483619289,
+        "recall_at_10_std": 0.00829601190234902,
+        "f1_at_10_mean": 0.5627459118147938,
+        "f1_at_10_std": 0.009231392873662668,
+        "ndcg_at_10_mean": 0.8051340532835072,
+        "ndcg_at_10_std": 0.005296205409605076
+      },
+      "total_seconds": 6.658
+    },
+    {
+      "label": "Soft Co-Clustering (k=8, l=8, β=0.6)",
+      "short_label": "Soft Co-Clust (8×8) ★",
+      "type": "soft_coclustering",
+      "params": {
+        "n_cltr_u": 8,
+        "n_cltr_i": 8,
+        "n_epochs": 25,
+        "reg_user": 5.0,
+        "reg_item": 10.0,
+        "reg_cocluster": 35.0,
+        "beta": 0.6
+      },
+      "summary": {
+        "rmse_mean": 0.8617168387508652,
+        "rmse_std": 0.007889281085123623,
+        "mae_mean": 0.6619731579280389,
+        "mae_std": 0.004928187362781047,
+        "precision_at_10_mean": 0.7628248891663005,
+        "precision_at_10_std": 0.006614152191030785,
+        "recall_at_10_mean": 0.5307089117911763,
+        "recall_at_10_std": 0.005121980548869453,
+        "f1_at_10_mean": 0.5644322689035886,
+        "f1_at_10_std": 0.00567995889165185,
+        "ndcg_at_10_mean": 0.8057326894870421,
+        "ndcg_at_10_std": 0.0062921180379305166
+      },
+      "total_seconds": 7.998
+    },
+    {
+      "label": "Soft Co-Clustering (k=10, l=10, β=0.6)",
+      "short_label": "Soft Co-Clust (10×10)",
+      "type": "soft_coclustering",
+      "params": {
+        "n_cltr_u": 10,
+        "n_cltr_i": 10,
+        "n_epochs": 25,
+        "reg_user": 5.0,
+        "reg_item": 10.0,
+        "reg_cocluster": 40.0,
+        "beta": 0.6
+      },
+      "summary": {
+        "rmse_mean": 0.8648503042479984,
+        "rmse_std": 0.011927569712408808,
+        "mae_mean": 0.6643113092530031,
+        "mae_std": 0.007717844800485687,
+        "precision_at_10_mean": 0.759202681917211,
+        "precision_at_10_std": 0.008650474634461017,
+        "recall_at_10_mean": 0.5278398731006829,
+        "recall_at_10_std": 0.006249838671300709,
+        "f1_at_10_mean": 0.5616235602519415,
+        "f1_at_10_std": 0.007321661355063389,
+        "ndcg_at_10_mean": 0.8052990673097031,
+        "ndcg_at_10_std": 0.006118570737170028
+      },
+      "total_seconds": 9.456
+    }
+  ],
+  "system_metrics_non_cv": {
+    "top_n": 10,
+    "min_item_ratings": 10,
+    "n_active_users": 610,
+    "eligible_catalog_items": 2269,
+    "total_rated_items": 9724,
+    "unique_recommended_items": 108,
+    "eligible_coverage_pct": 4.759806081974438,
+    "total_coverage_pct": 1.1106540518305226,
+    "mean_top_n_predicted_rating": 4.296366968804926,
+    "mean_genre_diversity": 10.611475409836066
+  },
+  "case_studies": [
+    {
+      "user_id": 1,
+      "user_cluster": 7,
+      "user_cluster_prob": 0.6751378523366994,
+      "n_rated": 232,
+      "avg_rating": 4.366379310344827,
+      "favorite_genres": {
+        "Action": 76,
+        "Adventure": 74,
+        "Comedy": 70,
+        "Drama": 64
+      },
+      "top_liked_history": [
+        {
+          "movieId": 553,
+          "title": "Tombstone (1993)",
+          "genres": "Action|Drama|Western",
+          "rating": 5.0
+        },
+        {
+          "movieId": 157,
+          "title": "Canadian Bacon (1995)",
+          "genres": "Comedy|War",
+          "rating": 5.0
+        },
+        {
+          "movieId": 1298,
+          "title": "Pink Floyd: The Wall (1982)",
+          "genres": "Drama|Musical",
+          "rating": 5.0
+        },
+        {
+          "movieId": 3053,
+          "title": "Messenger: The Story of Joan of Arc, The (1999)",
+          "genres": "Drama|War",
+          "rating": 5.0
+        },
+        {
+          "movieId": 3448,
+          "title": "Good Morning, Vietnam (1987)",
+          "genres": "Comedy|Drama|War",
+          "rating": 5.0
+        }
+      ],
+      "top_recommendations": [
+        {
+          "rank": 1,
+          "movieId": 858,
+          "title": "Godfather, The (1972)",
+          "genres": "Crime|Drama",
+          "predicted_rating": 5.0,
+          "cocluster_interaction": 0.057454805170304345,
+          "item_cluster": 6,
+          "item_rating_count": 192
+        },
+        {
+          "rank": 2,
+          "movieId": 318,
+          "title": "Shawshank Redemption, The (1994)",
+          "genres": "Crime|Drama",
+          "predicted_rating": 5.0,
+          "cocluster_interaction": 0.02771090830461992,
+          "item_cluster": 1,
+          "item_rating_count": 317
+        },
+        {
+          "rank": 3,
+          "movieId": 1204,
+          "title": "Lawrence of Arabia (1962)",
+          "genres": "Adventure|Drama|War",
+          "predicted_rating": 5.0,
+          "cocluster_interaction": 0.018482735535566213,
+          "item_cluster": 6,
+          "item_rating_count": 45
+        },
+        {
+          "rank": 4,
+          "movieId": 750,
+          "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)",
+          "genres": "Comedy|War",
+          "predicted_rating": 5.0,
+          "cocluster_interaction": 0.0014900434925352803,
+          "item_cluster": 0,
+          "item_rating_count": 97
+        },
+        {
+          "rank": 5,
+          "movieId": 1221,
+          "title": "Godfather: Part II, The (1974)",
+          "genres": "Crime|Drama",
+          "predicted_rating": 4.985212458385231,
+          "cocluster_interaction": 0.05570350685725002,
+          "item_cluster": 6,
+          "item_rating_count": 129
+        },
+        {
+          "rank": 6,
+          "movieId": 904,
+          "title": "Rear Window (1954)",
+          "genres": "Mystery|Thriller",
+          "predicted_rating": 4.980441644147321,
+          "cocluster_interaction": 0.019643405197076174,
+          "item_cluster": 1,
+          "item_rating_count": 84
+        },
+        {
+          "rank": 7,
+          "movieId": 4973,
+          "title": "Amelie (Fabuleux destin d'Amélie Poulain, Le) (2001)",
+          "genres": "Comedy|Romance",
+          "predicted_rating": 4.961507973097307,
+          "cocluster_interaction": 0.05731551076276351,
+          "item_cluster": 6,
+          "item_rating_count": 120
+        },
+        {
+          "rank": 8,
+          "movieId": 7361,
+          "title": "Eternal Sunshine of the Spotless Mind (2004)",
+          "genres": "Drama|Romance|Sci-Fi",
+          "predicted_rating": 4.957246245812494,
+          "cocluster_interaction": 0.05307326858007866,
+          "item_cluster": 6,
+          "item_rating_count": 131
+        },
+        {
+          "rank": 9,
+          "movieId": 1193,
+          "title": "One Flew Over the Cuckoo's Nest (1975)",
+          "genres": "Drama",
+          "predicted_rating": 4.9334630603217375,
+          "cocluster_interaction": 0.036312893223123865,
+          "item_cluster": 6,
+          "item_rating_count": 133
+        },
+        {
+          "rank": 10,
+          "movieId": 912,
+          "title": "Casablanca (1942)",
+          "genres": "Drama|Romance",
+          "predicted_rating": 4.9333956890338175,
+          "cocluster_interaction": 0.004147608332363303,
+          "item_cluster": 4,
+          "item_rating_count": 100
+        }
+      ]
+    },
+    {
+      "user_id": 42,
+      "user_cluster": 7,
+      "user_cluster_prob": 0.8180582273337441,
+      "n_rated": 440,
+      "avg_rating": 3.565909090909091,
+      "favorite_genres": {
+        "Drama": 117,
+        "Comedy": 114,
+        "Thriller": 68,
+        "Action": 63
+      },
+      "top_liked_history": [
+        {
+          "movieId": 2541,
+          "title": "Cruel Intentions (1999)",
+          "genres": "Drama",
+          "rating": 5.0
+        },
+        {
+          "movieId": 912,
+          "title": "Casablanca (1942)",
+          "genres": "Drama|Romance",
+          "rating": 5.0
+        },
+        {
+          "movieId": 260,
+          "title": "Star Wars: Episode IV - A New Hope (1977)",
+          "genres": "Action|Adventure|Sci-Fi",
+          "rating": 5.0
+        },
+        {
+          "movieId": 2372,
+          "title": "Fletch Lives (1989)",
+          "genres": "Comedy",
+          "rating": 5.0
+        },
+        {
+          "movieId": 4482,
+          "title": "Bright Lights, Big City (1988)",
+          "genres": "Drama",
+          "rating": 5.0
+        }
+      ],
+      "top_recommendations": [
+        {
+          "rank": 1,
+          "movieId": 750,
+          "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)",
+          "genres": "Comedy|War",
+          "predicted_rating": 4.411476321455032,
+          "cocluster_interaction": 0.004116198960579085,
+          "item_cluster": 0,
+          "item_rating_count": 97
+        },
+        {
+          "rank": 2,
+          "movieId": 1204,
+          "title": "Lawrence of Arabia (1962)",
+          "genres": "Adventure|Drama|War",
+          "predicted_rating": 4.398184594956081,
+          "cocluster_interaction": 0.024580701515040788,
+          "item_cluster": 6,
+          "item_rating_count": 45
+        },
+        {
+          "rank": 3,
+          "movieId": 1136,
+          "title": "Monty Python and the Holy Grail (1975)",
+          "genres": "Adventure|Comedy|Fantasy",
+          "predicted_rating": 4.378960389502714,
+          "cocluster_interaction": 0.07245607452999928,
+          "item_cluster": 6,
+          "item_rating_count": 136
+        },
+        {
+          "rank": 4,
+          "movieId": 1208,
+          "title": "Apocalypse Now (1979)",
+          "genres": "Action|Drama|War",
+          "predicted_rating": 4.377719017165914,
+          "cocluster_interaction": 0.051368781385942024,
+          "item_cluster": 6,
+          "item_rating_count": 107
+        },
+        {
+          "rank": 5,
+          "movieId": 904,
+          "title": "Rear Window (1954)",
+          "genres": "Mystery|Thriller",
+          "predicted_rating": 4.3738721808494,
+          "cocluster_interaction": 0.025712386194767956,
+          "item_cluster": 1,
+          "item_rating_count": 84
+        },
+        {
+          "rank": 6,
+          "movieId": 4973,
+          "title": "Amelie (Fabuleux destin d'Amélie Poulain, Le) (2001)",
+          "genres": "Comedy|Romance",
+          "predicted_rating": 4.363731211426193,
+          "cocluster_interaction": 0.07217719338726329,
+          "item_cluster": 6,
+          "item_rating_count": 120
+        },
+        {
+          "rank": 7,
+          "movieId": 7361,
+          "title": "Eternal Sunshine of the Spotless Mind (2004)",
+          "genres": "Drama|Romance|Sci-Fi",
+          "predicted_rating": 4.358489229937205,
+          "cocluster_interaction": 0.06695469700040226,
+          "item_cluster": 6,
+          "item_rating_count": 131
+        },
+        {
+          "rank": 8,
+          "movieId": 1198,
+          "title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark) (1981)",
+          "genres": "Action|Adventure",
+          "predicted_rating": 4.3328678914204035,
+          "cocluster_interaction": 0.020259061171987818,
+          "item_cluster": 1,
+          "item_rating_count": 200
+        },
+        {
+          "rank": 9,
+          "movieId": 1193,
+          "title": "One Flew Over the Cuckoo's Nest (1975)",
+          "genres": "Drama",
+          "predicted_rating": 4.3311193071314324,
+          "cocluster_interaction": 0.04660758432843204,
+          "item_cluster": 6,
+          "item_rating_count": 133
+        },
+        {
+          "rank": 10,
+          "movieId": 4226,
+          "title": "Memento (2000)",
+          "genres": "Mystery|Thriller",
+          "predicted_rating": 4.3253070611928095,
+          "cocluster_interaction": 0.07062406438617885,
+          "item_cluster": 6,
+          "item_rating_count": 159
+        }
+      ]
+    },
+    {
+      "user_id": 414,
+      "user_cluster": 5,
+      "user_cluster_prob": 0.9999999999999998,
+      "n_rated": 2698,
+      "avg_rating": 3.391957005189029,
+      "favorite_genres": {
+        "Drama": 694,
+        "Comedy": 443,
+        "Action": 253,
+        "Thriller": 242
+      },
+      "top_liked_history": [
+        {
+          "movieId": 106918,
+          "title": "Secret Life of Walter Mitty, The (2013)",
+          "genres": "Adventure|Comedy|Drama",
+          "rating": 5.0
+        },
+        {
+          "movieId": 2019,
+          "title": "Seven Samurai (Shichinin no samurai) (1954)",
+          "genres": "Action|Adventure|Drama",
+          "rating": 5.0
+        },
+        {
+          "movieId": 170705,
+          "title": "Band of Brothers (2001)",
+          "genres": "Action|Drama|War",
+          "rating": 5.0
+        },
+        {
+          "movieId": 139385,
+          "title": "The Revenant (2015)",
+          "genres": "Adventure|Drama",
+          "rating": 5.0
+        },
+        {
+          "movieId": 127108,
+          "title": "Brooklyn (2015)",
+          "genres": "Drama|Romance",
+          "rating": 5.0
+        }
+      ],
+      "top_recommendations": [
+        {
+          "rank": 1,
+          "movieId": 2324,
+          "title": "Life Is Beautiful (La Vita è bella) (1997)",
+          "genres": "Comedy|Drama|Romance|War",
+          "predicted_rating": 4.2786999892637425,
+          "cocluster_interaction": 0.27454159123825855,
+          "item_cluster": 6,
+          "item_rating_count": 88
+        },
+        {
+          "rank": 2,
+          "movieId": 1203,
+          "title": "12 Angry Men (1957)",
+          "genres": "Drama",
+          "predicted_rating": 4.255169502273479,
+          "cocluster_interaction": 0.28984785067453783,
+          "item_cluster": 6,
+          "item_rating_count": 57
+        },
+        {
+          "rank": 3,
+          "movieId": 1219,
+          "title": "Psycho (1960)",
+          "genres": "Crime|Horror",
+          "predicted_rating": 4.1476770279216755,
+          "cocluster_interaction": 0.20812000104298647,
+          "item_cluster": 6,
+          "item_rating_count": 83
+        },
+        {
+          "rank": 4,
+          "movieId": 1230,
+          "title": "Annie Hall (1977)",
+          "genres": "Comedy|Romance",
+          "predicted_rating": 4.118126325792699,
+          "cocluster_interaction": 0.2848098767690455,
+          "item_cluster": 6,
+          "item_rating_count": 58
+        },
+        {
+          "rank": 5,
+          "movieId": 1212,
+          "title": "Third Man, The (1949)",
+          "genres": "Film-Noir|Mystery|Thriller",
+          "predicted_rating": 4.105578905216194,
+          "cocluster_interaction": 0.25000391155629054,
+          "item_cluster": 6,
+          "item_rating_count": 24
+        },
+        {
+          "rank": 6,
+          "movieId": 246,
+          "title": "Hoop Dreams (1994)",
+          "genres": "Documentary",
+          "predicted_rating": 4.10120455179793,
+          "cocluster_interaction": 0.13979167886426838,
+          "item_cluster": 6,
+          "item_rating_count": 29
+        },
+        {
+          "rank": 7,
+          "movieId": 898,
+          "title": "Philadelphia Story, The (1940)",
+          "genres": "Comedy|Drama|Romance",
+          "predicted_rating": 4.087167459593246,
+          "cocluster_interaction": 0.0631399886560397,
+          "item_cluster": 0,
+          "item_rating_count": 29
+        },
+        {
+          "rank": 8,
+          "movieId": 3030,
+          "title": "Yojimbo (1961)",
+          "genres": "Action|Adventure",
+          "predicted_rating": 4.064046028326537,
+          "cocluster_interaction": 0.17185576888435355,
+          "item_cluster": 6,
+          "item_rating_count": 13
+        },
+        {
+          "rank": 9,
+          "movieId": 2288,
+          "title": "Thing, The (1982)",
+          "genres": "Action|Horror|Sci-Fi|Thriller",
+          "predicted_rating": 4.063420319230624,
+          "cocluster_interaction": 0.2753549124295643,
+          "item_cluster": 6,
+          "item_rating_count": 45
+        },
+        {
+          "rank": 10,
+          "movieId": 922,
+          "title": "Sunset Blvd. (a.k.a. Sunset Boulevard) (1950)",
+          "genres": "Drama|Film-Noir|Romance",
+          "predicted_rating": 4.049476649613516,
+          "cocluster_interaction": 0.0946602591086399,
+          "item_cluster": 4,
+          "item_rating_count": 27
+        }
+      ]
+    }
+  ]
+}
