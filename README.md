@@ -78,17 +78,8 @@ Skrip ini akan:
 - Melatih model terbaik (**Soft Co-Clustering $k=8, l=8, \beta=0.6$**) pada 100% dataset dan menyimpannya ke `outputs/models/coclustering_model.pkl`;
 - Menghasilkan 5 grafik analisis (300 DPI) di `outputs/charts/` dan menyimpan seluruh hasil di `outputs/metrics_summary.json`.
 
-### 3. Menjalankan Aplikasi User Interface (RoALT-Style Web UI)
+### 3. Menjalankan Aplikasi User Interface (Web UI)
 ```powershell
 python app.py
 ```
 Buka browser ke alamat `http://127.0.0.1:8501` (atau ganti port: `python app.py 8080`).
-
-### 4. Memperbarui Data Kelompok / Link Source Code & Generate Ulang Laporan PDF
-1. Edit file `report_config.json` (isi `nama_kelompok`, `kelas`, `program_studi`, daftar `anggota` + NIM, dan `link_source_code`).
-2. Pastikan akses repository/folder *source code* sudah dibagikan ke **`yesy.diah@ittelkom-pwt.ac.id`**.
-3. Jalankan perintah berikut untuk membuat ulang file PDF:
-   ```powershell
-   python generate_report.py
-   ```
-   Hasil PDF terbaru akan tersimpan di `report/Laporan_Tugas_SPR_CoClustering.pdf`.
